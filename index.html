@@ -1,0 +1,1049 @@
+Premium Animated Trading Landing Page — "index.html"
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#05070c">
+<meta name="description" content="Premium Trading Signals & Market Analysis">
+
+<title>MCX Premium Elite | Premium Trading</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:'Inter',sans-serif;
+    background:#05070c;
+    color:#fff;
+    overflow-x:hidden;
+}
+
+/* ================= BACKGROUND ================= */
+
+body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    background:
+        radial-gradient(circle at 15% 20%,rgba(0,180,255,.14),transparent 28%),
+        radial-gradient(circle at 85% 25%,rgba(125,65,255,.15),transparent 30%),
+        radial-gradient(circle at 50% 90%,rgba(0,255,190,.08),transparent 28%),
+        #05070c;
+}
+
+.grid{
+    position:fixed;
+    inset:0;
+    z-index:-4;
+    opacity:.16;
+    background-image:
+        linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+    background-size:55px 55px;
+    mask-image:linear-gradient(to bottom,black,transparent 85%);
+}
+
+.orb{
+    position:fixed;
+    width:350px;
+    height:350px;
+    border-radius:50%;
+    filter:blur(100px);
+    opacity:.16;
+    z-index:-3;
+    animation:float 9s ease-in-out infinite alternate;
+}
+
+.orb.one{
+    background:#008cff;
+    top:5%;
+    left:-150px;
+}
+
+.orb.two{
+    background:#7b35ff;
+    right:-150px;
+    top:35%;
+    animation-delay:2s;
+}
+
+@keyframes float{
+    from{transform:translateY(-30px) scale(1)}
+    to{transform:translateY(80px) scale(1.15)}
+}
+
+/* ================= NAV ================= */
+
+nav{
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:100;
+    padding:18px 6%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    backdrop-filter:blur(18px);
+    background:rgba(5,7,12,.55);
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.logo{
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:-.7px;
+}
+
+.logo span{
+    color:#00d9ff;
+}
+
+.nav-btn{
+    text-decoration:none;
+    color:white;
+    font-size:13px;
+    font-weight:700;
+    padding:11px 18px;
+    border:1px solid rgba(0,217,255,.35);
+    border-radius:30px;
+    transition:.3s;
+}
+
+.nav-btn:hover{
+    background:#00d9ff;
+    color:#001018;
+    box-shadow:0 0 25px rgba(0,217,255,.4);
+}
+
+/* ================= HERO ================= */
+
+.hero{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    padding:130px 20px 80px;
+    position:relative;
+}
+
+.hero-content{
+    max-width:1050px;
+    animation:heroIn 1.2s ease both;
+}
+
+@keyframes heroIn{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.badge{
+    display:inline-flex;
+    align-items:center;
+    gap:9px;
+    padding:9px 16px;
+    border-radius:50px;
+    background:rgba(0,217,255,.07);
+    border:1px solid rgba(0,217,255,.25);
+    color:#8eeaff;
+    font-size:12px;
+    font-weight:700;
+    margin-bottom:25px;
+    box-shadow:0 0 30px rgba(0,217,255,.08);
+}
+
+.live-dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#00ff9d;
+    box-shadow:0 0 12px #00ff9d;
+    animation:pulse 1.2s infinite;
+}
+
+@keyframes pulse{
+    50%{opacity:.35;transform:scale(.7)}
+}
+
+h1{
+    font-size:clamp(46px,8vw,92px);
+    line-height:.98;
+    letter-spacing:-5px;
+    font-weight:900;
+}
+
+.gradient{
+    background:linear-gradient(100deg,#fff,#65eaff,#8c6cff,#fff);
+    background-size:300%;
+    -webkit-background-clip:text;
+    color:transparent;
+    animation:gradientMove 5s linear infinite;
+}
+
+@keyframes gradientMove{
+    to{background-position:300%}
+}
+
+.hero p{
+    max-width:700px;
+    margin:28px auto;
+    color:#98a2b3;
+    line-height:1.7;
+    font-size:16px;
+}
+
+/* ================= CTA ================= */
+
+.cta-wrap{
+    display:flex;
+    justify-content:center;
+    margin-top:32px;
+}
+
+.join-btn{
+    position:relative;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:18px 34px;
+    border-radius:16px;
+    text-decoration:none;
+    color:#001018;
+    background:linear-gradient(135deg,#00eaff,#00ffb3);
+    font-size:15px;
+    font-weight:900;
+    letter-spacing:.5px;
+    overflow:hidden;
+    box-shadow:
+        0 0 25px rgba(0,234,255,.3),
+        0 0 80px rgba(0,255,179,.12);
+    transition:.35s;
+}
+
+.join-btn::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:-100%;
+    width:60%;
+    height:100%;
+    background:linear-gradient(
+        90deg,
+        transparent,
+        rgba(255,255,255,.8),
+        transparent
+    );
+    transform:skewX(-20deg);
+    animation:shine 2.2s infinite;
+}
+
+@keyframes shine{
+    0%{left:-100%}
+    55%,100%{left:150%}
+}
+
+.join-btn:hover{
+    transform:translateY(-5px) scale(1.03);
+    box-shadow:
+        0 0 35px rgba(0,234,255,.5),
+        0 0 100px rgba(0,255,179,.2);
+}
+
+.arrow{
+    font-size:20px;
+    animation:arrowMove 1s infinite alternate;
+}
+
+@keyframes arrowMove{
+    to{transform:translateX(5px)}
+}
+
+/* ================= MARKET TICKER ================= */
+
+.ticker{
+    position:absolute;
+    bottom:35px;
+    width:100%;
+    overflow:hidden;
+    border-top:1px solid rgba(255,255,255,.06);
+    border-bottom:1px solid rgba(255,255,255,.06);
+    padding:12px 0;
+    background:rgba(255,255,255,.015);
+}
+
+.ticker-track{
+    display:flex;
+    width:max-content;
+    animation:ticker 25s linear infinite;
+}
+
+.tick{
+    margin:0 35px;
+    color:#8e99aa;
+    font-size:12px;
+    font-weight:700;
+}
+
+.tick b{
+    color:#00e6a7;
+    margin-left:8px;
+}
+
+@keyframes ticker{
+    to{transform:translateX(-50%)}
+}
+
+/* ================= SECTION ================= */
+
+section{
+    padding:110px 7%;
+    position:relative;
+}
+
+.section-head{
+    text-align:center;
+    max-width:750px;
+    margin:auto auto 55px;
+}
+
+.kicker{
+    color:#00d9ff;
+    font-size:11px;
+    font-weight:800;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    margin-bottom:15px;
+}
+
+.section-head h2{
+    font-size:clamp(32px,5vw,58px);
+    letter-spacing:-2px;
+}
+
+.section-head p{
+    color:#8791a1;
+    margin-top:15px;
+    line-height:1.7;
+}
+
+/* ================= CARDS ================= */
+
+.cards{
+    max-width:1100px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+}
+
+.card{
+    padding:30px;
+    min-height:230px;
+    border-radius:24px;
+    background:linear-gradient(
+        145deg,
+        rgba(255,255,255,.065),
+        rgba(255,255,255,.015)
+    );
+    border:1px solid rgba(255,255,255,.08);
+    backdrop-filter:blur(20px);
+    transition:.4s;
+    position:relative;
+    overflow:hidden;
+}
+
+.card::after{
+    content:"";
+    position:absolute;
+    width:140px;
+    height:140px;
+    right:-60px;
+    top:-60px;
+    border-radius:50%;
+    background:#00d9ff;
+    filter:blur(70px);
+    opacity:.1;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    border-color:rgba(0,217,255,.35);
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+}
+
+.icon{
+    font-size:30px;
+    margin-bottom:22px;
+}
+
+.card h3{
+    font-size:19px;
+    margin-bottom:12px;
+}
+
+.card p{
+    color:#7f8998;
+    line-height:1.7;
+    font-size:13px;
+}
+
+/* ================= CHART ================= */
+
+.chart-box{
+    max-width:1050px;
+    margin:auto;
+    padding:25px;
+    border-radius:28px;
+    border:1px solid rgba(255,255,255,.08);
+    background:rgba(255,255,255,.025);
+    box-shadow:0 30px 100px rgba(0,0,0,.3);
+}
+
+.chart-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:20px;
+}
+
+.chart-title{
+    font-size:14px;
+    font-weight:800;
+}
+
+.live{
+    color:#00e6a7;
+    font-size:11px;
+    font-weight:800;
+}
+
+.chart{
+    height:300px;
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
+    background:
+        linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:50px 50px;
+}
+
+svg{
+    width:100%;
+    height:100%;
+}
+
+.line{
+    fill:none;
+    stroke:#00e6b8;
+    stroke-width:3;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+    stroke-dasharray:1000;
+    stroke-dashoffset:1000;
+    animation:draw 4s ease forwards infinite alternate;
+    filter:drop-shadow(0 0 8px rgba(0,255,190,.7));
+}
+
+@keyframes draw{
+    to{stroke-dashoffset:0}
+}
+
+.chart-glow{
+    fill:url(#area);
+}
+
+/* ================= STATS ================= */
+
+.stats{
+    max-width:1000px;
+    margin:50px auto 0;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+}
+
+.stat{
+    text-align:center;
+    padding:25px 10px;
+    border-radius:18px;
+    background:rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.07);
+}
+
+.stat strong{
+    display:block;
+    font-size:28px;
+    font-weight:900;
+}
+
+.stat span{
+    display:block;
+    color:#788293;
+    font-size:11px;
+    margin-top:7px;
+}
+
+/* ================= FINAL CTA ================= */
+
+.final{
+    text-align:center;
+    padding:130px 20px;
+}
+
+.final-box{
+    max-width:850px;
+    margin:auto;
+    padding:70px 30px;
+    border-radius:35px;
+    position:relative;
+    overflow:hidden;
+    background:
+        radial-gradient(circle at 50% 0%,rgba(0,217,255,.13),transparent 45%),
+        rgba(255,255,255,.025);
+    border:1px solid rgba(255,255,255,.08);
+}
+
+.final-box h2{
+    font-size:clamp(34px,6vw,65px);
+    letter-spacing:-3px;
+}
+
+.final-box p{
+    color:#8c96a6;
+    margin:20px auto 30px;
+    max-width:580px;
+    line-height:1.7;
+}
+
+/* ================= FOOTER ================= */
+
+footer{
+    text-align:center;
+    padding:35px 20px;
+    border-top:1px solid rgba(255,255,255,.06);
+    color:#596272;
+    font-size:11px;
+}
+
+/* ================= SCROLL ANIMATION ================= */
+
+.reveal{
+    opacity:0;
+    transform:translateY(35px);
+    transition:1s ease;
+}
+
+.reveal.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:800px){
+
+    nav{
+        padding:15px 5%;
+    }
+
+    .logo{
+        font-size:17px;
+    }
+
+    h1{
+        letter-spacing:-3px;
+    }
+
+    .hero{
+        padding-top:120px;
+    }
+
+    .hero p{
+        font-size:14px;
+    }
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .stats{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    section{
+        padding:80px 5%;
+    }
+
+    .chart{
+        height:230px;
+    }
+
+    .join-btn{
+        padding:17px 27px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="grid"></div>
+<div class="orb one"></div>
+<div class="orb two"></div>
+
+<!-- NAV -->
+<nav>
+    <div class="logo">MCX <span>PREMIUM ELITE</span></div>
+
+    <!-- CHANGE YOUR LINK HERE -->
+    <a class="nav-btn" href="https://t.me/YOUR_CHANNEL" target="_blank">
+        JOIN CHANNEL
+    </a>
+</nav>
+
+
+<!-- HERO -->
+<header class="hero">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            <span class="live-dot"></span>
+            MARKET • SIGNALS • ANALYSIS
+        </div>
+
+        <h1>
+            Trade With
+            <span class="gradient">Precision.</span>
+        </h1>
+
+        <p>
+            Premium market insights, structured trade setups and
+            real-time market updates designed for serious traders.
+        </p>
+
+        <div class="cta-wrap">
+
+            <!-- CHANGE YOUR TELEGRAM LINK HERE -->
+            <a href="https://t.me/YOUR_CHANNEL"
+               target="_blank"
+               class="join-btn">
+
+                JOIN PREMIUM CHANNEL
+
+                <span class="arrow">→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="ticker">
+
+        <div class="ticker-track">
+
+            <div class="tick">GOLD <b>● LIVE</b></div>
+            <div class="tick">SILVER <b>● LIVE</b></div>
+            <div class="tick">CRUDE OIL <b>● LIVE</b></div>
+            <div class="tick">COPPER <b>● LIVE</b></div>
+            <div class="tick">NATURAL GAS <b>● LIVE</b></div>
+
+            <div class="tick">GOLD <b>● LIVE</b></div>
+            <div class="tick">SILVER <b>● LIVE</b></div>
+            <div class="tick">CRUDE OIL <b>● LIVE</b></div>
+            <div class="tick">COPPER <b>● LIVE</b></div>
+            <div class="tick">NATURAL GAS <b>● LIVE</b></div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- FEATURES -->
+<section>
+
+    <div class="section-head reveal">
+
+        <div class="kicker">Premium Experience</div>
+
+        <h2>
+            Everything You Need.
+            <span class="gradient">One Place.</span>
+        </h2>
+
+        <p>
+            Stay focused on the market with clean setups,
+            real-time updates and a premium trading environment.
+        </p>
+
+    </div>
+
+
+    <div class="cards">
+
+        <div class="card reveal">
+            <div class="icon">⚡</div>
+            <h3>Real-Time Updates</h3>
+            <p>
+                Fast market updates and trade ideas delivered
+                directly to members.
+            </p>
+        </div>
+
+        <div class="card reveal">
+            <div class="icon">◈</div>
+            <h3>Premium Setups</h3>
+            <p>
+                Structured setups with entry, target and risk
+                management levels.
+            </p>
+        </div>
+
+        <div class="card reveal">
+            <div class="icon">↗</div>
+            <h3>Market Focus</h3>
+            <p>
+                Follow major MCX commodities and selected
+                market opportunities from one channel.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CHART -->
+<section>
+
+    <div class="section-head reveal">
+
+        <div class="kicker">Live Market Style</div>
+
+        <h2>
+            Built For The
+            <span class="gradient">Modern Trader.</span>
+        </h2>
+
+    </div>
+
+
+    <div class="chart-box reveal">
+
+        <div class="chart-top">
+
+            <div class="chart-title">
+                MARKET MOMENTUM
+            </div>
+
+            <div class="live">
+                ● LIVE MARKET
+            </div>
+
+        </div>
+
+
+        <div class="chart">
+
+            <svg viewBox="0 0 1000 300"
+                 preserveAspectRatio="none">
+
+                <defs>
+
+                    <linearGradient id="area"
+                                    x1="0"
+                                    y1="0"
+                                    x2="0"
+                                    y2="1">
+
+                        <stop offset="0%"
+                              stop-color="#00e6b8"
+                              stop-opacity=".22"/>
+
+                        <stop offset="100%"
+                              stop-color="#00e6b8"
+                              stop-opacity="0"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <path
+                    class="chart-glow"
+                    d="M0 260
+                       L70 240
+                       L130 250
+                       L190 190
+                       L250 215
+                       L310 150
+                       L370 175
+                       L430 125
+                       L490 145
+                       L550 95
+                       L610 130
+                       L670 80
+                       L730 105
+                       L790 65
+                       L850 85
+                       L920 45
+                       L1000 20
+                       L1000 300
+                       L0 300 Z"/>
+
+                <path
+                    class="line"
+                    d="M0 260
+                       L70 240
+                       L130 250
+                       L190 190
+                       L250 215
+                       L310 150
+                       L370 175
+                       L430 125
+                       L490 145
+                       L550 95
+                       L610 130
+                       L670 80
+                       L730 105
+                       L790 65
+                       L850 85
+                       L920 45
+                       L1000 20"/>
+
+            </svg>
+
+        </div>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat reveal">
+            <strong>24/7</strong>
+            <span>MARKET FOCUS</span>
+        </div>
+
+        <div class="stat reveal">
+            <strong>LIVE</strong>
+            <span>TRADE UPDATES</span>
+        </div>
+
+        <div class="stat reveal">
+            <strong>MCX</strong>
+            <span>COMMODITY FOCUS</span>
+        </div>
+
+        <div class="stat reveal">
+            <strong>PRO</strong>
+            <span>TRADING ENVIRONMENT</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+<section class="final">
+
+    <div class="final-box reveal">
+
+        <div class="kicker">
+            ACCESS IS OPEN
+        </div>
+
+        <h2>
+            Ready To Trade
+            <span class="gradient">Smarter?</span>
+        </h2>
+
+        <p>
+            Join the premium community and stay connected
+            with the market in real time.
+        </p>
+
+
+        <!-- CHANGE YOUR TELEGRAM LINK HERE -->
+        <div class="cta-wrap">
+
+            <a href="https://t.me/YOUR_CHANNEL"
+               target="_blank"
+               class="join-btn">
+
+                JOIN NOW
+
+                <span class="arrow">→</span>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<footer>
+
+    © 2026 MCX Premium Elite • All Rights Reserved
+
+</footer>
+
+
+<script>
+
+/* ================= SCROLL REVEAL ================= */
+
+const observer = new IntersectionObserver(
+    entries => {
+
+        entries.forEach(entry => {
+
+            if(entry.isIntersecting){
+
+                entry.target.classList.add("show");
+
+            }
+
+        });
+
+    },
+    {
+        threshold:.15
+    }
+);
+
+document.querySelectorAll(".reveal")
+.forEach(el => observer.observe(el));
+
+
+/* ================= BUTTON MAGNETIC EFFECT ================= */
+
+document.querySelectorAll(".join-btn")
+.forEach(button => {
+
+    button.addEventListener("mousemove", e => {
+
+        const rect = button.getBoundingClientRect();
+
+        const x = e.clientX - rect.left - rect.width / 2;
+        const y = e.clientY - rect.top - rect.height / 2;
+
+        button.style.transform =
+            `translate(${x*.06}px,${y*.06}px) scale(1.03)`;
+
+    });
+
+    button.addEventListener("mouseleave", () => {
+
+        button.style.transform = "";
+
+    });
+
+});
+
+
+/* ================= RANDOM MARKET PARTICLES ================= */
+
+const canvas = document.createElement("canvas");
+
+canvas.style.position = "fixed";
+canvas.style.inset = "0";
+canvas.style.zIndex = "-2";
+canvas.style.pointerEvents = "none";
+canvas.style.opacity = ".35";
+
+document.body.appendChild(canvas);
+
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resize(){
+
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+}
+
+resize();
+
+window.addEventListener("resize",resize);
+
+
+for(let i=0;i<55;i++){
+
+    particles.push({
+
+        x:Math.random()*innerWidth,
+        y:Math.random()*innerHeight,
+        r:Math.random()*1.5+.3,
+        s:Math.random()*.35+.08
+
+    });
+
+}
+
+
+function animateParticles(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach(p=>{
+
+        p.y -= p.s;
+
+        if(p.y<0){
+
+            p.y=canvas.height;
+            p.x=Math.random()*canvas.width;
+
+        }
+
+        ctx.beginPath();
+
+        ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+
+        ctx.fillStyle="rgba(120,220,255,.55)";
+
+        ctx.fill();
+
+    });
+
+    requestAnimationFrame(animateParticles);
+
+}
+
+animateParticles();
+
+</script>
+
+</body>
+</html>
